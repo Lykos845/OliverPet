@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "Estoque" }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, Segoe UI, Roboto, sans-serif; }
+        body { background: #e2e8f0; color: #1e293b; }
+        nav { background: #1e293b; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        nav h1 { color: #f8fafc; font-size: 19px; letter-spacing: 0.4px; }
+        nav .links { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px; }
+        nav a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+        .flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; border-left: 4px solid; }
+        .flash.success { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+        .flash.danger { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+        .flash.info { background: #f0f9ff; color: #1e3a8a; border-color: #bfdbfe; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+        .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .card .num { font-size: 30px; font-weight: 700; }
+        .card .label { color: #64748b; font-size: 13px; margin-top: 6px; }
+        h2 { margin-bottom: 16px; font-size: 20px; color: #0f172a; }
+        h3 { margin: 20px 0 12px; font-size: 17px; color: #334155; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+        th { background: #f8fafc; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        tr:hover { background: #f8fafc; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; border: none; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-danger { background: #dc2626; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-success { background: #16a34a; }
+        .btn-success:hover { background: #15803d; }
+        .btn-secondary { background: #64748b; }
+        .btn-secondary:hover { background: #475569; }
+        .form-card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); max-width: 600px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #334155; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; }
+        .form-actions { margin-top: 20px; display: flex; gap: 10px; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+        .muted { color: #64748b; font-size: 12px; }
+        .action-cell a { margin-right: 6px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>📦 {{ title or "Estoque" }}</h1>
+        <div class="links">
+            <a href="{{ url_for('index') }}">Início</a>
+            <a href="{{ url_for('materiais') }}">Matérias-Primas</a>
+            <a href="{{ url_for('produtos') }}">Produtos</a>
+            <a href="{{ url_for('producao') }}">Produção</a>
+            <a href="{{ url_for('vendas') }}">Vendas</a>
+            <a href="{{ url_for('movimentacoes') }}">Movimentações</a>
+        </div>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

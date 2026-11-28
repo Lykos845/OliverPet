@@ -1,0 +1,41 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Produtos Acabados</h2>
+<div style="margin-bottom: 15px;">
+    <a class="btn" href="{{ url_for('produto_novo') }}">+ Novo Produto</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Estoque</th><th>Ações</th>
+    </tr>
+    {% for p in produtos %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.descricao or "-" }}</td>
+        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+        <td>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span style="min-width:60px;">{{ p.quantidade }}</span>
+                <form method="POST" action="{{ url_for('produto_ajustar', id=p.id) }}" style="display:inline;">
+                    <input type="hidden" name="delta" value="1">
+                    <button class="btn btn-success btn-sm" type="submit" title="Adicionar 1">+</button>
+                </form>
+                <form method="POST" action="{{ url_for('produto_ajustar', id=p.id) }}" style="display:inline;">
+                    <input type="hidden" name="delta" value="-1">
+                    <button class="btn btn-danger btn-sm" type="submit" title="Remover 1">−</button>
+                </form>
+            </div>
+        </td>
+        <td>
+            <a class="btn btn-success btn-sm" href="{{ url_for('receita', produto_id=p.id) }}">Receita</a>
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('produto_editar', id=p.id) }}">Editar</a>
+            <a class="btn btn-danger btn-sm" href="{{ url_for('produto_excluir', id=p.id) }}">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

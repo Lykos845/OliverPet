@@ -1,0 +1,47 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Vendas</h2>
+<div style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+    <a class="btn" href="#" onclick="document.getElementById('novaVenda').scrollIntoView(); return false;">Nova Venda</a>
+</div>
+
+<h3 style="margin-top: 30px;">Registrar Venda</h3>
+<form method="POST" action="{{ url_for('vendas') }}" id="novaVenda">
+    <div class="form-group">
+        <label>Produto</label>
+        <select name="produto_id" required>
+            <option value="">Escolha um produto</option>
+            {% for p in produtos %}
+            <option value="{{ p.id }}">{{ p.nome }} (estoque: {{ p.quantidade }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Quantidade</label>
+        <input type="number" name="quantidade" step="0.01" min="0" required>
+    </div>
+    <div class="form-group">
+        <label>Cliente</label>
+        <input type="text" name="cliente" placeholder="Nome do cliente (opcional)">
+    </div>
+    <div class="form-actions">
+        <button class="btn btn-success" type="submit">Registrar Venda</button>
+    </div>
+</form>
+
+<h3>Histórico de Vendas</h3>
+<table>
+    <tr><th>ID</th><th>Produto</th><th>Quantidade</th><th>Cliente</th><th>Data</th></tr>
+    {% for v in vendas %}
+    <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.produto.nome }}</td>
+        <td>{{ v.quantidade }}</td>
+        <td>{{ v.cliente or "-" }}</td>
+        <td>{{ v.data.strftime('%d/%m/%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

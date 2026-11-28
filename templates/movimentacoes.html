@@ -1,0 +1,21 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Movimentações de Matérias-Primas</h2>
+<table>
+    <tr>
+        <th>ID</th><th>Material</th><th>Tipo</th><th>Quantidade</th><th>Data</th><th>Observação</th>
+    </tr>
+    {% for mov in movimentacoes %}
+    <tr>
+        <td>{{ mov.id }}</td>
+        <td>{{ mov.material.nome }}</td>
+        <td>{{ mov.tipo }}</td>
+        <td>{{ mov.quantidade }}</td>
+        <td>{{ mov.data.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td>{{ mov.observacao }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

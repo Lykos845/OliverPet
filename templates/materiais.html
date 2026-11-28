@@ -1,0 +1,42 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Matérias-Primas / Insumos</h2>
+<div style="margin-bottom: 15px;">
+    <a class="btn" href="{{ url_for('material_novo') }}">+ Novo Material</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th><th>Nome</th><th>Categoria</th><th>Unidade</th><th>Quantidade</th><th>Mínimo</th><th>Ações</th>
+    </tr>
+    {% for m in materiais %}
+    <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.nome }}</td>
+        <td>{{ m.categoria or "-" }}</td>
+        <td>{{ m.unidade }}</td>
+        <td>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span style="min-width:60px;">{{ m.quantidade }}</span>
+                <form method="POST" action="{{ url_for('material_ajustar', id=m.id) }}" style="display:inline;">
+                    <input type="hidden" name="delta" value="1">
+                    <button class="btn btn-success btn-sm" type="submit" title="Adicionar 1">+</button>
+                </form>
+                <form method="POST" action="{{ url_for('material_ajustar', id=m.id) }}" style="display:inline;">
+                    <input type="hidden" name="delta" value="-1">
+                    <button class="btn btn-danger btn-sm" type="submit" title="Remover 1">−</button>
+                </form>
+            </div>
+        </td>
+        <td>{{ m.minimo }}</td>
+        <td>
+            <a class="btn btn-success btn-sm" href="{{ url_for('material_entrada', id=m.id) }}">Entrada</a>
+            <a class="btn btn-danger btn-sm" href="{{ url_for('material_saida', id=m.id) }}">Saída</a>
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('material_editar', id=m.id) }}">Editar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

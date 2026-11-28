@@ -1,0 +1,29 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Ficha Técnica — {{ produto.nome }}</h2>
+<p>Informe quanto de cada matéria-prima é necessária para produzir <strong>1 unidade</strong> deste produto.</p>
+
+<form method="POST" action="{{ url_for('receita', produto_id=produto.id) }}">
+    <table>
+        <tr>
+            <th>Material</th><th>Unidade</th><th>Quantidade por unidade do produto</th>
+        </tr>
+        {% for m in materiais %}
+        <tr>
+            <td>{{ m.nome }}</td>
+            <td>{{ m.unidade }}</td>
+            <td>
+                <input type="number" name="qtd_{{ m.id }}" step="0.01" min="0"
+                       value="{% for r in produto.receita %}{% if r.material_id == m.id %}{{ r.quantidade }}{% endif %}{% endfor %}" />
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="form-actions" style="margin-top: 20px;">
+        <button class="btn" type="submit">Salvar Receita</button>
+        <a class="btn btn-secondary" href="{{ url_for('produtos') }}">Cancelar</a>
+    </div>
+</form>
+
+{% endblock %}

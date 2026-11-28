@@ -1,0 +1,65 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Resumo do Estoque</h2>
+
+<div class="cards">
+    <div class="card">
+        <div class="num">{{ total_materiais }}</div>
+        <div class="label">Matérias-Primas</div>
+    </div>
+    <div class="card">
+        <div class="num">{{ total_produtos }}</div>
+        <div class="label">Produtos</div>
+    </div>
+</div>
+
+<h2>Alertas de Estoque Baixo (Matérias)</h2>
+{% if materiais_baixo %}
+<table>
+    <tr><th>Material</th><th>Unidade</th><th>Quantidade</th><th>Mínimo</th><th>Status</th></tr>
+    {% for m in materiais_baixo %}
+    <tr>
+        <td>{{ m.nome }}</td>
+        <td>{{ m.unidade }}</td>
+        <td>{{ m.quantidade }}</td>
+        <td>{{ m.minimo }}</td>
+        <td><span class="btn btn-danger btn-sm">Baixo</span></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nenhum material com estoque baixo. 🎉</p>
+{% endif %}
+
+<h2>Alertas de Estoque Baixo (Produtos)</h2>
+{% if produtos_baixo %}
+<table>
+    <tr><th>Produto</th><th>Quantidade</th><th>Preço</th></tr>
+    {% for p in produtos_baixo %}
+    <tr>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nenhum produto com estoque baixo.</p>
+{% endif %}
+
+<h2>Últimas Movimentações</h2>
+<table>
+    <tr><th>Material</th><th>Tipo</th><th>Quantidade</th><th>Data</th><th>Obs</th></tr>
+    {% for m in ultimas_mov %}
+    <tr>
+        <td>{{ m.material.nome }}</td>
+        <td>{{ m.tipo }}</td>
+        <td>{{ m.quantidade }}</td>
+        <td>{{ m.data.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td>{{ m.observacao }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

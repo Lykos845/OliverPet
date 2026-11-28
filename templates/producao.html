@@ -1,0 +1,27 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<h2>Produção / Baixa de Materiais</h2>
+<p>Produzir um produto consome as matérias-primas da ficha técnica e adiciona ao estoque de produtos acabados.</p>
+
+<form method="POST" action="{{ url_for('producao') }}">
+    <div class="form-group">
+        <label>Produto</label>
+        <select name="produto_id" required>
+            <option value="">Escolha um produto</option>
+            {% for p in produtos %}
+            <option value="{{ p.id }}">{{ p.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Quantidade a produzir</label>
+        <input type="number" name="quantidade" step="0.01" min="0" required>
+    </div>
+    <div class="form-actions">
+        <button class="btn btn-success" type="submit">Produzir</button>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+</form>
+
+{% endblock %}

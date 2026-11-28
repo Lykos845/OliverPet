@@ -1,0 +1,25 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<div class="form-card">
+    <h2>{% if tipo == 'entrada' %}📥 Entrada{% else %}📤 Saída{% endif %} — {{ material.nome }}</h2>
+    <p class="muted">Estoque atual: <strong>{{ material.quantidade }} {{ material.unidade }}</strong> | Mínimo: {{ material.minimo }}</p>
+
+    <form method="POST" action="{{ action }}">
+        <div class="form-group">
+            <label>Quantidade *</label>
+            <input type="number" name="quantidade" step="0.01" min="0" required autofocus>
+        </div>
+        <div class="form-group">
+            <label>Observação</label>
+            <input type="text" name="observacao" placeholder="Ex: compra do mês, quebra, doação, ajuste...">
+        </div>
+        <div class="form-actions">
+            <button class="btn {% if tipo == 'entrada' %}btn-success{% else %}btn-danger{% endif %}" type="submit">
+                Confirmar
+            </button>
+            <a class="btn btn-secondary" href="{{ url_for('materiais') }}">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
